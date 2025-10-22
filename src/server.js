@@ -15,7 +15,9 @@ app.use(cors());
 
 app.use(bodyParser.json())
 
-app.listen(4444);
+app.use("/images", express.static("public/images"))
 
 app.use("/api", articleRouter);
 app.use("/api", userRouter);
+
+app.listen(4444);

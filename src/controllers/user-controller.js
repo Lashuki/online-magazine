@@ -19,6 +19,8 @@ export const getAllUsers = async (req, res) => {
 
 export const createUser = async (req, res) => {
     const { name, email, password } = req.body;
+    const file = req.file;
+    const imageUrl = "/images" + file.filename
     try {
         if (!name || !email || !password) {
             return res.status(400).json({ message: "password and email are required" });
@@ -28,7 +30,7 @@ export const createUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, salt);
 
 
-        const newUser = new User({ name, email, password: hashedPassword });
+        const newUser = new User({ name, email, password: hashedPassword, image: imageUrl });
         await newUser.save();
 
         await registrationWelcome(email, name);

@@ -18,13 +18,13 @@ export const getAllArticles = async (req, res) => {
 
 /////////    post  /////
 export const createArticle = async (req, res)=> {
-    const {article} = req.body;
+    const {article, userId} = req.body;
     console.log(req.body)
     try {
         if (!article) {
            return res.status(400).json({message: "article is empty"})
         }
-        const newArticle = new Article({article});
+        const newArticle = new Article({article, userId});
         await newArticle.save()
         return res.status(201).json({message: "article create successfully"})
     } catch (error) {

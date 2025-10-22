@@ -16,6 +16,12 @@ const userSchema = new Schema({
         type: String,
         require: true
     },
+
+    image: {
+        type: String
+    },
+
+
     id: {
         type: String,
         default: uuidv4,
